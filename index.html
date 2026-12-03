@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>¿Niño o niña?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="fuegos" aria-hidden="true"></canvas>
+<button id="musica" aria-label="Silenciar o activar el sonido">🔊</button>
+<main>
+  <section class="pantalla activa" id="inicio">
+    <p class="pequeno" id="padres"></p>
+    <h1>¿Quieres saber si es niño o niña?</h1>
+    <p class="texto">Estamos esperando a nuestro bebé y queremos compartir la sorpresa contigo. Si deseas, puedes dejarnos una colaboración voluntaria y descubrirlo al instante.</p>
+    <button class="btn" data-ir="colaborar">Quiero dar mi cariñito</button>
+    <p class="nota">Con sonido se disfruta más ♪</p>
+  </section>
+
+  <section class="pantalla" id="colaborar">
+    <h2>Tu colaboración</h2>
+    <p class="texto">Elige el monto que prefieras. Sugerimos <strong id="monto"></strong>, pero cualquier gesto cuenta.</p>
+    <div class="tarjeta">
+      <img class="qr" src="img/qr-yape.png" alt="Código QR de Yape de ejemplo">
+      <dl>
+        <dt>Yape o Plin</dt><dd id="celular"></dd>
+        <dt>Cuenta BBVA</dt><dd id="cuenta"></dd>
+        <dt>CCI</dt><dd id="cci"></dd>
+        <dt>A nombre de</dt><dd id="titular"></dd>
+      </dl>
+    </div>
+    <p class="nota">Después de cariño, envíanos la captura por WhatsApp y te daremos tu código personal.</p>
+    <div class="fila">
+      <a class="btn sec" id="wsp" target="_blank" rel="noopener">Enviar captura</a>
+      <button class="btn" data-ir="codigo">Ya di mi cariñito</button>
+    </div>
+    <button class="volver" data-ir="inicio">Volver</button>
+  </section>
+
+  <section class="pantalla" id="codigo">
+    <h2>Escribe tu código</h2>
+    <p class="texto">Es el código que te enviamos al confirmar tu colaboración.</p>
+    <input id="cod" type="text" placeholder="BB00-XXXX" autocomplete="off" aria-label="Código de confirmación">
+    <p class="error" id="error" role="alert"></p>
+    <button class="btn" id="abrir">Descubrir</button>
+    <button class="volver" data-ir="colaborar">Volver</button>
+  </section>
+
+  <section class="pantalla" id="revelacion">
+    <p class="pequeno">Nuestro bebé es</p>
+    <svg id="bebe" viewBox="0 0 260 250" role="img" aria-label="Dibujo de un bebé con chupete sobre una nube, con globos y estrellas">
+      <defs><path id="st" d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z"/></defs>
+      <g class="g1"><path d="M38 83Q50 140 96 195" stroke="#b9a889" fill="none"/><ellipse class="b-a" cx="38" cy="62" rx="17" ry="21"/><ellipse cx="32" cy="54" rx="3" ry="6" fill="#fff" opacity=".5"/></g>
+      <g class="g2"><path d="M64 58Q70 130 104 198" stroke="#b9a889" fill="none"/><ellipse class="b-b" cx="64" cy="40" rx="14" ry="18"/><ellipse cx="59" cy="33" rx="2.5" ry="5" fill="#fff" opacity=".5"/></g>
+      <g class="g3"><path d="M224 80Q210 140 170 196" stroke="#b9a889" fill="none"/><ellipse class="b-c" cx="224" cy="58" rx="17" ry="21"/><ellipse cx="218" cy="50" rx="3" ry="6" fill="#fff" opacity=".5"/></g>
+      <g class="g4"><path d="M198 54Q196 130 160 198" stroke="#b9a889" fill="none"/><ellipse class="b-a" cx="198" cy="36" rx="14" ry="18"/><ellipse cx="193" cy="29" rx="2.5" ry="5" fill="#fff" opacity=".5"/></g>
+      <use href="#st" class="tw" transform="translate(14 125) scale(1.3)" fill="#d9bf8a"/>
+      <use href="#st" class="tw" style="animation-delay:-.8s" transform="translate(247 120) scale(1.5)" fill="#d9bf8a"/>
+      <use href="#st" class="tw" style="animation-delay:-1.6s" transform="translate(130 16) scale(1.2)" fill="#d9bf8a"/>
+      <use href="#st" class="tw" style="animation-delay:-.4s" transform="translate(100 12) scale(.8)" fill="#d9bf8a"/>
+      <g class="bb">
+        <rect x="92" y="146" width="76" height="62" rx="30" fill="var(--acento)"/>
+        <use href="#st" transform="translate(130 174) scale(1.9)" fill="#fff"/>
+        <circle cx="90" cy="166" r="15" fill="var(--acento)"/><circle cx="87" cy="177" r="9" fill="#fbe0cc"/>
+        <g class="brazo"><circle cx="170" cy="166" r="15" fill="var(--acento)"/><circle cx="173" cy="177" r="9" fill="#fbe0cc"/></g>
+        <circle cx="80" cy="102" r="10" fill="#fbe0cc"/><circle cx="180" cy="102" r="10" fill="#fbe0cc"/>
+        <circle cx="130" cy="98" r="50" fill="#fbe0cc"/>
+        <path d="M124 50q-5-17 10-17 10 0 6 11" stroke="#7a5a3c" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g class="mono"><path d="M152 54l-19-11v22zM152 54l19-11v22z" fill="var(--acento)"/><circle cx="152" cy="54" r="4.5" fill="var(--acento)"/></g>
+        <circle cx="102" cy="114" r="8" fill="#f4a6a0" opacity=".45"/><circle cx="158" cy="114" r="8" fill="#f4a6a0" opacity=".45"/>
+        <g class="ojos"><ellipse cx="112" cy="96" rx="5" ry="7" fill="#3a2e2a"/><ellipse cx="148" cy="96" rx="5" ry="7" fill="#3a2e2a"/><circle cx="113.6" cy="93.5" r="1.8" fill="#fff"/><circle cx="149.6" cy="93.5" r="1.8" fill="#fff"/></g>
+        <path d="M105 83q7-5 14 0M141 83q7-5 14 0" stroke="#7a5a3c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <circle cx="130" cy="107" r="2.5" fill="#eeb9a0"/>
+        <g class="chupete"><circle cx="130" cy="136" r="8" fill="none" stroke="var(--acento)" stroke-width="3.2"/><ellipse cx="130" cy="124" rx="17" ry="10" fill="#fff" stroke="var(--acento)" stroke-width="2.5"/><circle cx="130" cy="124" r="3.5" fill="var(--acento)"/></g>
+      </g>
+      <g class="nube" fill="#fff"><ellipse cx="130" cy="216" rx="104" ry="25"/><circle cx="70" cy="206" r="26"/><circle cx="132" cy="196" r="32"/><circle cx="192" cy="208" r="24"/></g>
+    </svg>
+    
+    <h1 class="grande" id="resultado"></h1>
+    <p class="texto" id="gracias"></p>
+    <button class="volver" id="otra">Repetir los fuegos</button>
+  </section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/claves.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
